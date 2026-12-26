@@ -107,7 +107,6 @@ body {
   transform: translateY(-8px) scale(1.025);
 }
 
-.envelope__back,
 .envelope__left,
 .envelope__right,
 .envelope__bottom,
@@ -117,62 +116,78 @@ body {
   display: block;
 }
 
-.envelope__back {
+.envelope {
   border: 1.5px solid rgba(169, 93, 105, .32);
   border-radius: 16px;
-  background: linear-gradient(145deg, #fff1f5, #ffdce6);
-  overflow: hidden;
+  background: transparent;
+  overflow: visible;
 }
 
 .envelope__left {
+  z-index: 4;
   clip-path: polygon(0 0, 100% 52%, 0 100%);
   background: linear-gradient(90deg, #ffeaf1, #ffc9d8);
 }
 
 .envelope__right {
+  z-index: 4;
   clip-path: polygon(100% 0, 0 52%, 100% 100%);
   background: linear-gradient(270deg, #ffeaf1, #ffc9d8);
 }
 
 .envelope__bottom {
+  z-index: 5;
   clip-path: polygon(0 100%, 50% 12%, 100% 100%);
   border-radius: 0 0 16px 16px;
   background: linear-gradient(165deg, #ffd4e1, #ffaec4);
 }
 
 .envelope__flap {
+  z-index: 8;
   inset: 0 0 auto;
   height: 55%;
+  backface-visibility: hidden;
   transform-origin: top;
   clip-path: polygon(0 0, 50% 100%, 100% 0);
   background: linear-gradient(#ffe0ea, #ffadc5);
   transition: transform .7s cubic-bezier(.4, 0, .2, 1);
 }
 
-.envelope.opening .envelope__flap {
+.envelope.flap-open .envelope__flap {
   transform: rotateX(175deg);
 }
 
 .letter-peek {
   position: absolute;
-  z-index: 2;
-  inset: 17% 10% 8%;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: grid;
   place-items: end center;
-  padding-bottom: 18px;
   border: 1px solid rgba(169, 93, 105, .22);
   border-radius: 8px 8px 3px 3px;
   background: var(--cream);
   font-family: "Great Vibes", cursive;
   font-size: 1.2rem;
   color: var(--rose);
-  transform: translateY(48%);
-  transition: transform .8s cubic-bezier(.4, 0, .2, 1) .35s;
+  opacity: 0;
+  visibility: hidden;
+  transform: none;
+  transition: none;
   box-shadow: 0 -5px 18px rgba(125, 65, 75, .12);
 }
 
-.envelope.opening .letter-peek {
-  transform: translateY(-12%);
+.envelope.flap-open .letter-peek {
+  opacity: 1;
+  visibility: visible;
+}
+
+.envelope.extracting .letter-peek {
+  z-index: 3;
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 .wax-seal {
@@ -230,6 +245,25 @@ body {
 .letter-overlay.visible {
   opacity: 1;
   visibility: visible;
+}
+
+.letter-overlay.visible .letter-stack {
+  animation: letter-arrive 1s cubic-bezier(.16,.84,.25,1) both;
+}
+
+@keyframes letter-arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(72%) scale(.72) rotate(-3deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-4%) scale(1.03) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
 }
 
 .letter-card {
@@ -471,6 +505,14 @@ body {
   line-height: 1.72;
 }
 
+.future-fiance-letter {
+  line-height: 1.58;
+}
+
+.future-fiance-letter p {
+  margin-bottom: 12px;
+}
+
 .letter-copy p {
   margin: 0 0 18px;
 }
@@ -523,7 +565,14 @@ body {
 }
 
 @media (max-width: 600px) {
-
+  .page-background {
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    object-position: 19% center;
+  }
 
   .page {
     justify-content: flex-start;
@@ -578,9 +627,6 @@ body {
     box-sizing: border-box;
   }
 
-  .envelope-area .letter-peek span {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

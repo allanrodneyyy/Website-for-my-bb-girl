@@ -54,6 +54,16 @@ function renderPage(direction = "next") {
         <p>This letter holds a few of ours — the laughter, the places, and the little pieces of us I never want to forget.</p>
       </div>
       <p class="letter-signoff">With all my love,<br /><em>always yours</em></p>`;
+  } else if (currentPage === mediaPages.length + 1) {
+    letterPage.innerHTML = `
+      <p class="letter-date">For my future fiancée </p>
+      <h2 id="letter-title">My love,</h2>
+      <div class="letter-copy future-fiance-letter">
+        <p>From every ordinary day we share to every adventure still ahead of us, loving you has made life feel fuller, brighter, and more like home.</p>
+        <p>I love the way we laugh together, the memories we keep making, and the quiet comfort of knowing I get to choose you—today and in all our tomorrows.</p>
+        <p>My future fiancée , thank you for being the person I dream beside. I cannot wait to keep building our story, standing beside you through every season, and calling you my wife one day.</p>
+      </div>
+      <p class="letter-signoff">Forever yours,<br /><em>with all my love</em></p>`;
   } else {
     const media = mediaPages[currentPage - 1];
     const source = `assets/${media.file}`;
@@ -66,11 +76,11 @@ function renderPage(direction = "next") {
       ${mediaMarkup}
       <p class="letter-memory-copy">${media.text}</p>`;
   }
-  pageCount.textContent = `${currentPage + 1} / ${mediaPages.length + 1}`;
+  pageCount.textContent = `${currentPage + 1} / ${mediaPages.length + 2}`;
 }
 
 function changePage(offset) {
-  const last = mediaPages.length;
+  const last = mediaPages.length + 1;
   const nextIndex = (currentPage + offset + last + 1) % (last + 1);
   const direction = offset >= 0 ? "next" : "prev";
   if (letterCard.classList.contains("is-turning")) return;
@@ -97,17 +107,18 @@ function resetLetter() {
 function openLetter() {
   if (envelope.classList.contains("opening")) return;
   envelope.classList.add("opening");
+  window.setTimeout(() => envelope.classList.add("flap-open"), 350);
   window.setTimeout(() => {
     resetLetter();
     overlay.classList.add("visible");
     overlay.setAttribute("aria-hidden", "false");
-  }, 850);
+  }, 1400);
 }
 
 function closeLetter() {
   overlay.classList.remove("visible");
   overlay.setAttribute("aria-hidden", "true");
-  envelope.classList.remove("opening");
+  envelope.classList.remove("opening", "extracting", "flap-open");
   envelope.focus();
 }
 
