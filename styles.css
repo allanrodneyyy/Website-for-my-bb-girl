@@ -477,6 +477,14 @@ body {
 }
 
 @media (max-width: 600px) {
+  .page-background {
+    inset: 12% 10%;
+    width: 80%;
+    height: 76%;
+    border-radius: 18px;
+    object-fit: cover;
+  }
+
   .page {
     justify-content: flex-start;
     padding-top: 58px;
